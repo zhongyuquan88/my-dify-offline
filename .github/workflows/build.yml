@@ -1,0 +1,18 @@
+name: Build Dify Offline Package
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull and save images
+        run: |
+          docker pull langgenius/dify-api:0.6.10
+          docker pull langgenius/dify-web:0.6.10
+          docker pull redis:6-alpine
+          docker pull postgres:15
+          docker pull nginx:alpine
+          docker save langgenius/dify-api:0.6.10 langgenius/dify-web:0.6.10 redis:6-alpine postgres:15 nginx:alpine -o dify-images.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dify-offline
+          path: dify-images.tar
